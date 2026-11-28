@@ -7,10 +7,10 @@ description: Choose an appropriate capability lane for a specific piece of agent
 
 Assess the judgment required by the work being assigned now. Choose the least
 capability that can do it reliably, considering uncertainty, consequences of a
-wrong decision, and how the result can be verified. Explain the choice with a
-concrete reason. Treat accepted decisions as settled unless the assignment asks
-to reconsider them; project importance or the number of consumers alone does
-not raise the lane.
+wrong decision, whether the input fits, and how the result can be verified.
+Explain the choice with a concrete reason. Treat accepted decisions as settled
+unless the assignment asks to reconsider them; project importance or the number
+of consumers alone does not raise the lane.
 
 The lanes are relative capabilities, not model names or a required sequence:
 
@@ -30,7 +30,9 @@ phases. If the design and acceptance criteria are settled, checking conformance
 is ordinary verification. Handoffs, commits, and publishing alone do not raise a
 lane.
 
-Recommend a capability suited to the user's available native delegation. Reassess
-when the required judgment changes. If delegation or a cheaper capability is
-unavailable, continue with the current capable owner; do not claim a change of
-capability occurred. If the necessary capability is unavailable, say so.
+Recommend a capability suited to the user's available native delegation. Give
+delegated work a clear scope and expected result; the parent retains ownership
+and reconciles the result. Reassess when the required judgment changes. If
+delegation or a cheaper capability is unavailable, continue with the current
+capable owner; do not claim a change of capability occurred. If the necessary
+capability is unavailable, say so.
