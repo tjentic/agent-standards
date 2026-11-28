@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "agent",
+  "description": "Choose appropriate capability for a bounded piece of agent work.",
+  "author": { "name": "Tommy Seery" }
+}
