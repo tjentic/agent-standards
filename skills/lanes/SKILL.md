@@ -1,0 +1,38 @@
+---
+name: lanes
+description: Choose an appropriate capability lane for a specific piece of agent work when asked to assess or delegate it.
+---
+
+# Capability lanes
+
+Assess the judgment required by the work being assigned now. Choose the least
+capability that can do it reliably, considering uncertainty, consequences of a
+wrong decision, whether the input fits, and how the result can be verified.
+Explain the choice with a concrete reason. Treat accepted decisions as settled
+unless the assignment asks to reconsider them; project importance or the number
+of consumers alone does not raise the lane.
+
+The lanes are relative capabilities, not model names or a required sequence:
+
+- **L1:** consequential design, or an independent evaluation of a design,
+  plan, or risk where a wrong judgment has similarly substantial consequences.
+- **L2:** high-stakes diagnosis or review within an established approach.
+- **L3:** investigation of a bounded unknown or an open local design choice.
+- **L4:** implementation and verification of an agreed design, or ordinary review.
+- **L5:** prescribed mechanical edits with a mechanical check.
+- **L6:** routine clerical work such as inventory, monitoring, or copying.
+
+For example, an ordinary review after a cheaper model completes implementation
+may need L4. Separately, a new or reopened consequential design decision that
+genuinely needs deep reasoning may need L1; identify the decision and its
+consequence. These are alternatives based on the work, not consecutive required
+phases. If the design and acceptance criteria are settled, checking conformance
+is ordinary verification. Handoffs, commits, and publishing alone do not raise a
+lane.
+
+Recommend a capability suited to the user's available native delegation. Give
+delegated work a clear scope and expected result; the parent retains ownership
+and reconciles the result. Reassess when the required judgment changes. If
+delegation or a cheaper capability is unavailable, continue with the current
+capable owner; do not claim a change of capability occurred. If the necessary
+capability is unavailable, say so.
