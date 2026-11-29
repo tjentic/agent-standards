@@ -19,9 +19,11 @@ Owns where a fix, a choice and anything else a run depends on may live.
   Source: TJ Agents `base:machine-agnostic`.
 - A secret's issuer is its source of truth. The owner's setup command enrols the local copy in the OS
   credential store and can enrol it again on another machine. Source: TJ Agents `base:machine-agnostic`.
-- A lesson that should change how every agent works goes into the project's instructions or the publisher
-  that owns the subject ([placement](placement.md)). Why: agent memory belongs to one profile on one machine.
-  Source: Tommy, 2026-11-29.
+- Agent memory holds only temporary notes: the state of work in progress, or a fact that will stop being
+  true. A rule meant to last, such as a lesson that should change how every agent works, goes into the
+  project's instructions or the publisher that owns the subject ([placement](placement.md)) when it is
+  learned, never into memory. Why: agent memory belongs to one profile on one machine, so a rule kept there
+  binds no other agent, machine or contributor. Source: Tommy, 2026-11-29.
 - A user-level installation stays inert outside the projects that select it. Why: a plugin installed for the
   user loaded a personal profile in employer repositories. Source: TJ Agents.
 - Verify a setup change from a fresh clone with a clean user profile, not in the checkout and profile where it
