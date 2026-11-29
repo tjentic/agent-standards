@@ -1,3 +1,8 @@
+---
+name: placement
+description: Use when deciding which publisher repository, or which plugin inside one, a new standard, skill or rule belongs in.
+---
+
 # Standards placement
 
 Owns where a new standard, skill or rule is published.
@@ -18,3 +23,7 @@ Owns where a new standard, skill or rule is published.
 SeaORM entity and migration conventions -> a seaorm plugin in rust-standards, selected by projects using SeaORM.
 Not a new seaorm-standards repository. C++ standards, which no publisher covers yet -> a new repository.
 ```
+
+## Check
+
+For a new standard, skill or rule, choose the existing publisher that owns its subject.

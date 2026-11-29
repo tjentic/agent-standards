@@ -1,3 +1,8 @@
+---
+name: project-setup
+description: Use before writing code in a new repository or a newly adopted language or stack, and whenever selecting, adding or proposing a plugin or standards selection for a repository.
+---
+
 # Project setup
 
 Owns selecting a repository's standards and plugins: when to select them and where the selection lives.
@@ -21,7 +26,7 @@ Owns selecting a repository's standards and plugins: when to select them and whe
   and an agent later proposed a personal repository that would add its plugins to every session. Source: TJ
   Agents; Tommy, 2026-11-29 ("it should NEVER be a global local setup").
 - A personal selection stays in its clone, so a fresh clone does not have it: select it again in that
-  repository on a new machine. It is the one choice [machine-agnostic](machine-agnostic.md) leaves outside the
+  repository on a new machine. It is the one choice [machine-agnostic](../machine-agnostic/SKILL.md) leaves outside the
   repository. Source: Tommy, 2026-11-29.
 
 ```text
@@ -33,3 +38,7 @@ Learning in tjentic, which other contributors share: select it in the clone's Gi
 Learning in your own Rust practice repository: commit it with the repository's other selections.
 Not: a user-level install or a personal marketplace that loads learning in every repository.
 ```
+
+## Check
+
+For a new repository, a newly adopted language or stack, or any plugin selection, select it in the repository before writing code, never for every repository.
