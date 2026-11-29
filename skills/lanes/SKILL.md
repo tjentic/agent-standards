@@ -32,6 +32,11 @@ phases. If the design and acceptance criteria are settled, checking conformance
 is ordinary verification. Handoffs, commits, and publishing alone do not raise a
 lane.
 
+Delegate related work that needs a fresh context, such as an investigation
+or a fix you don't want filling the main conversation, to a subagent you can
+message and follow. Start a separate session, a handoff, only for truly
+separate work that diverges from the current goal. Source: Tommy, 2026-11-29.
+
 Recommend a capability suited to the user's available native delegation. Give
 delegated work a clear scope and expected result; the parent retains ownership
 and reconciles the result. Reassess when the required judgment changes. If
