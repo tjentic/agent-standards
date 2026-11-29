@@ -1,0 +1,35 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/tj_hook",
+            "args": [
+              "--",
+              "python",
+              "-I",
+              "${CLAUDE_PLUGIN_ROOT}/hooks/load_markdown.py",
+              "solution-assessment",
+              "machine-agnostic"
+            ]
+          },
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/tj_hook",
+            "args": [
+              "--",
+              "python",
+              "-I",
+              "${CLAUDE_PLUGIN_ROOT}/hooks/load_markdown.py",
+              "project-setup",
+              "placement",
+              "instruction-files"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
