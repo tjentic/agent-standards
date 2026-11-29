@@ -1,6 +1,6 @@
 ---
 name: lanes
-description: Choose an appropriate capability lane for a specific piece of agent work when asked to assess or delegate it.
+description: Choose a capability lane, with its model and effort, before delegating any piece of agent work to a subagent or another session, and when asked to assess work.
 ---
 
 # Capability lanes
@@ -8,9 +8,11 @@ description: Choose an appropriate capability lane for a specific piece of agent
 Assess the judgment required by the work being assigned now. Choose the least
 capability that can do it reliably, considering uncertainty, consequences of a
 wrong decision, whether the input fits, and how the result can be verified.
-Explain the choice with a concrete reason. Treat accepted decisions as settled
-unless the assignment asks to reconsider them; project importance or the number
-of consumers alone does not raise the lane.
+Explain the choice with a concrete reason. Assess each delegation with this
+skill when you make it; a lane chosen from memory or an earlier assessment is
+not an assessment. Treat accepted decisions as settled unless the assignment
+asks to reconsider them; project importance or the number of consumers alone
+does not raise the lane.
 
 The lanes are relative capabilities, not model names or a required sequence:
 
