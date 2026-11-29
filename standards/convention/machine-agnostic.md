@@ -24,8 +24,8 @@ Owns where a fix, a choice and anything else a run depends on may live.
   project's instructions or the publisher that owns the subject ([placement](placement.md)) when it is
   learned, never into memory. Why: agent memory belongs to one profile on one machine, so a rule kept there
   binds no other agent, machine or contributor. Source: Tommy, 2026-11-29.
-- A user-level installation stays inert outside the projects that select it. Why: a plugin installed for the
-  user loaded a personal profile in employer repositories. Source: TJ Agents.
+- Plugins load only in a repository that selects them. [Project setup](project-setup.md) owns where a
+  selection lives, including a personal one kept in the clone. Source: TJ Agents; Tommy, 2026-11-29.
 - Verify a setup change from a fresh clone with a clean user profile, not in the checkout and profile where it
   was developed. Source: TJentic `AGENTS.md`.
 

@@ -7,7 +7,7 @@ language. A project can select them independently of its coding agent.
 | --- | --- |
 | [Solution assessment](standards/convention/solution-assessment.md) | Surveying for a maintained library before writing general-purpose code |
 | [Machine-agnostic](standards/convention/machine-agnostic.md) | Shipping fixes and setup through the repository, never as local tweaks |
-| [Project setup](standards/convention/project-setup.md) | Selecting a repository's standards before writing code |
+| [Project setup](standards/convention/project-setup.md) | Selecting a repository's standards and plugins, and where the selection lives |
 | [Standards placement](standards/convention/placement.md) | Which existing publisher a new standard belongs in |
 | [Agent instruction files](standards/convention/instruction-files.md) | Pairing `AGENTS.md` and `CLAUDE.md` |
 
