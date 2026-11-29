@@ -35,7 +35,10 @@ lane.
 Delegate related work that needs a fresh context, such as an investigation
 or a fix you don't want filling the main conversation, to a subagent you can
 message and follow. Start a separate session, a handoff, only for truly
-separate work that diverges from the current goal. Source: Tommy, 2026-11-29.
+separate work that diverges from the current goal. Building something new and
+self-contained, such as a new repository, is delegated the same way, so the
+conversation that asked for it keeps its context for coordinating and review.
+Source: Tommy, 2026-11-29.
 
 Recommend a capability suited to the user's available native delegation. Give
 delegated work a clear scope and expected result; the parent retains ownership
