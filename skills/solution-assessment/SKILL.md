@@ -1,3 +1,8 @@
+---
+name: solution-assessment
+description: Use before writing general-purpose code or a reusable tool, when choosing between existing code, a maintained library and writing it yourself, or when reviewing hand-written code that a library could replace.
+---
+
 # Solution assessment
 
 Owns choosing between existing code, a maintained library or tool, and writing it yourself.
@@ -25,7 +30,7 @@ Owns choosing between existing code, a maintained library or tool, and writing i
   is a finding; name the library. Source: Tommy, 2026-11-29.
 - A language's standards add its registry and how to declare and consume a package. Adopting a library means
   declaring it in the project's manifest and lockfile; a tool the machine needs arrives through the installer
-  ([machine-agnostic](machine-agnostic.md)). Source: house.
+  ([machine-agnostic](../machine-agnostic/SKILL.md)). Source: house.
 - A design the user prescribed is decided; do not reassess it. An agent's unaccepted proposal is only an input.
   Routine edits and application business logic need no survey. Source: TJ Agents `base:solution-assessment`.
 - Solve deterministic work with deterministic code: a script, fixture or dummy process, never a model session.
@@ -39,3 +44,7 @@ Change: use newtype-uuid and name what was compared, not a hand-written Id<T>.
 
 Test the session-close watcher against `python -c "import time; time.sleep(600)"`, not a Claude session.
 ```
+
+## Check
+
+Before writing general-purpose code or a reusable tool, survey for a maintained library and name the candidates compared.

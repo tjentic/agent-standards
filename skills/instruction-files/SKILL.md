@@ -1,3 +1,8 @@
+---
+name: instruction-files
+description: Use when creating, moving, renaming, deleting or editing an AGENTS.md or CLAUDE.md file.
+---
+
 # Agent instruction files
 
 Owns how a repository gives Claude Code, Codex and other agents one set of instructions.
@@ -21,3 +26,7 @@ Owns how a repository gives Claude Code, Codex and other agents one set of instr
 docs/AGENTS.md   the instructions
 docs/CLAUDE.md   @AGENTS.md
 ```
+
+## Check
+
+For an `AGENTS.md` or `CLAUDE.md` change, keep the pair together.
