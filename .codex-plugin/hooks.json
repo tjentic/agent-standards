@@ -12,6 +12,11 @@
             "type": "command",
             "command": "\"$PLUGIN_ROOT\"/hooks/bin/tj_hook -- python -I \"$PLUGIN_ROOT\"/hooks/load_markdown.py project-setup placement instruction-files",
             "commandWindows": "pythonw -I -c \"import os,runpy;runpy.run_path(os.path.join(os.environ['PLUGIN_ROOT'],'.codex-plugin','windows_command.py'),run_name='__main__')\" SessionStart 0 1"
+          },
+          {
+            "type": "command",
+            "command": "\"$PLUGIN_ROOT\"/hooks/bin/tj_hook -- python -I \"$PLUGIN_ROOT\"/hooks/load_markdown.py naming process-control",
+            "commandWindows": "pythonw -I -c \"import os,runpy;runpy.run_path(os.path.join(os.environ['PLUGIN_ROOT'],'.codex-plugin','windows_command.py'),run_name='__main__')\" SessionStart 0 2"
           }
         ]
       }
