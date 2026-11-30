@@ -13,7 +13,6 @@ Each convention lives in full in the skill that applies it.
 | [`agent:placement`](skills/placement/SKILL.md) | Which existing publisher a new standard belongs in |
 | [`agent:instruction-files`](skills/instruction-files/SKILL.md) | Pairing `AGENTS.md` and `CLAUDE.md` |
 | [`agent:naming`](skills/naming/SKILL.md) | Plain names for files, commands, flags, types and variables |
-| [`agent:process-control`](skills/process-control/SKILL.md) | Finding and stopping processes without killing your own shell |
 
 Use the optional `agent:lanes` skill to choose appropriate capability for a
 piece of agent work. [Read the skill](skills/lanes/SKILL.md).

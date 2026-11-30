@@ -36,8 +36,7 @@
               "python",
               "-I",
               "${CLAUDE_PLUGIN_ROOT}/hooks/load_markdown.py",
-              "naming",
-              "process-control"
+              "naming"
             ]
           }
         ]
