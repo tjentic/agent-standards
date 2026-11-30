@@ -10,8 +10,8 @@ Each convention lives in full in the skill that applies it.
 | [`agent:solution-assessment`](skills/solution-assessment/SKILL.md) | Surveying for a maintained library before writing general-purpose code |
 | [`agent:machine-agnostic`](skills/machine-agnostic/SKILL.md) | Shipping fixes and setup through the repository, never as local tweaks |
 | [`agent:project-setup`](skills/project-setup/SKILL.md) | Selecting a repository's standards and plugins, and where the selection lives |
-| [`agent:placement`](skills/placement/SKILL.md) | Which existing publisher a new standard belongs in |
 | [`agent:instruction-files`](skills/instruction-files/SKILL.md) | Pairing `AGENTS.md` and `CLAUDE.md` |
+| [`agent:naming`](skills/naming/SKILL.md) | Plain names for files, commands, flags, types and variables |
 
 Use the optional `agent:lanes` skill to choose appropriate capability for a
 piece of agent work. [Read the skill](skills/lanes/SKILL.md).
