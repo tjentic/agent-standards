@@ -3,6 +3,6 @@
     "name": "Tommy Seery"
   },
   "description": "Apply the selected agent conventions and choose appropriate capability for agent work.",
-  "hooks": "./.codex-plugin/hooks.json",
-  "name": "agent"
+  "name": "agent",
+  "skills": ["./skills/conventions/", "./skills/tasks/"]
 }

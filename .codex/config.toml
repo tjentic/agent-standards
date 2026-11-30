@@ -1,6 +1,0 @@
-[marketplaces.tjentic]
-source_type = "git"
-source = "https://github.com/tjentic/marketplace.git"
-
-[plugins."python@tjentic"]
-enabled = true

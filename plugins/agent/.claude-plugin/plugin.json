@@ -2,5 +2,6 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "agent",
   "description": "Apply the selected agent conventions and choose appropriate capability for agent work.",
-  "author": { "name": "Tommy Seery" }
+  "author": { "name": "Tommy Seery" },
+  "skills": ["./skills/conventions/", "./skills/tasks/"]
 }
