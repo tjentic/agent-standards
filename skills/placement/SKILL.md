@@ -18,12 +18,14 @@ Owns where a new standard, skill or rule is published.
   and a project selects only the plugins it uses. Source: Tommy, 2026-11-29 ("all Rust standards stay in Rust
   ... if we need genuine new repos then yes add them").
 - A rule only one project needs stays in that project's `AGENTS.md`. Source: TJentic migration plan.
-- Deterministic behaviour is code, never a skill. When the right action is the same every time, such as
-  stopping a process, merging a pull request or moving a pin, it belongs in the tool that owns it:
-  TJentic for the agent's own working cycle, or a publisher's script for that publisher's checks. A skill
-  holds only work that needs judgement, and may name the tool to use. Why: a skill only asks an agent to
-  behave, and an agent that forgets it repeats the mistake; a tool behaves the same every time. Source:
-  Tommy, 2026-11-30, after a rule about stopping processes was written as a skill.
+- A standard holds conventions, the rules work must follow, and tasks, procedures such as review or
+  design. Anything that changes or enhances how the agent itself runs, such as stopping processes,
+  reloading plugins, choosing lanes, merging or moving pins, belongs in TJentic, never in a standard: a
+  user who wants it runs TJ, and one who doesn't, doesn't get it. Deterministic behaviour is code, never a
+  skill: TJentic's for the agent's working cycle, or a publisher's script for that publisher's own checks.
+  Why: a skill only asks an agent to behave, and an agent that forgets it repeats the mistake; a tool
+  behaves the same every time. Source: Tommy, 2026-11-30 ("if you want this harness modification ... that
+  should be part of tjentic, if you dont want it, do not use it. shouldnt be part of standards").
 
 ```text
 SeaORM entity and migration conventions -> a seaorm plugin in rust-standards, selected by projects using SeaORM.
