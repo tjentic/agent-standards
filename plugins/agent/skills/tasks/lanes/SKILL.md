@@ -34,16 +34,17 @@ is ordinary verification. Handoffs, commits, and publishing alone do not raise a
 lane.
 
 Critical code is code the project's instructions name as critical; an
-assignment's own claim does not count. A change to critical code that adds,
-changes, moves or removes a module, type, error or public interface is L3 or a
-more capable lane, however settled its behavior, unless the design or
-assignment already decides the shape of each one. Why: a design can fix
-behavior and acceptance cases yet leave that structure open, and every later
-change built on a wrong structure pays for it. A change that leaves the
-structure as it is, such as a fix inside a function, and a review or diagnosis
-are rated by the list above. Choosing the structure of other code is ordinary
-local judgment, part of implementation. The floor only raises a lane: if the
-list rates the work L2 or L1, use that lane. Source: Tommy, 2026-12-01.
+assignment's own claim does not count. A change to the structure of critical
+code, adding, removing, moving or reshaping a module, type, error or public
+interface, is L3 or a more capable lane, however settled its behavior, unless
+the design or assignment already decides each of those changes, including
+where each item lives. Why: a design can fix behavior and acceptance cases yet
+leave that structure open, and every later change built on a wrong structure
+pays for it. Editing a body or a value inside existing modules and types is not
+a change to the structure. Everything else, including reviews, diagnoses and
+all work on other code, is rated by the list above, and the floor only raises
+a lane: if the list rates the work L2 or L1, use that lane.
+Source: Tommy, 2026-12-01.
 
 Delegate related work that needs a fresh context, such as an investigation
 or a fix you don't want filling the main conversation, to a subagent you can
