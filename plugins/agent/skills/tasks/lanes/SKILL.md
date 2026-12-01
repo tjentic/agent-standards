@@ -19,8 +19,10 @@ The lanes are relative capabilities, not model names or a required sequence:
 - **L1:** consequential design, or an independent evaluation of a design,
   plan, or risk where a wrong judgment has similarly substantial consequences.
 - **L2:** high-stakes diagnosis or review within an established approach.
-- **L3:** investigation of a bounded unknown or an open local design choice.
-- **L4:** implementation and verification of an agreed design, or ordinary review.
+- **L3:** investigation of a bounded unknown or an open local design choice,
+  such as the structure of critical code.
+- **L4:** implementation and verification of an agreed design that leaves only
+  ordinary local judgment, or ordinary review.
 - **L5:** prescribed mechanical edits with a mechanical check.
 - **L6:** routine clerical work such as inventory, monitoring, or copying.
 
@@ -31,6 +33,16 @@ consequence. These are alternatives based on the work, not consecutive required
 phases. If the design and acceptance criteria are settled, checking conformance
 is ordinary verification. Handoffs, commits, and publishing alone do not raise a
 lane.
+
+A design that fixes behavior and acceptance cases leaves the code's structure
+open unless it, or the assignment, names every module, type, error and public
+function the change adds. Choosing that structure is ordinary local judgment,
+so L4, unless the code is critical: the project's instructions name it as
+critical, or later planned work builds on what it adds. Then the structure is an
+open local design choice, so L3, however settled the behavior, because every
+change built on a wrong structure pays for it. Being critical raises the lane
+only this way: critical code whose structure is settled stays L4.
+Source: Tommy, 2026-12-01.
 
 Delegate related work that needs a fresh context, such as an investigation
 or a fix you don't want filling the main conversation, to a subagent you can
