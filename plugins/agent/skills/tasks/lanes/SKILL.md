@@ -55,9 +55,29 @@ self-contained, such as a new repository, is delegated the same way, so the
 conversation that asked for it keeps its context for coordinating and review.
 Source: Tommy, 2026-11-29.
 
+The model and effort for a lane come from TJ's lane table, which
+`tj-listener lanes` prints for the current client. Pass both on the delegation
+and never pick a model yourself. Why: on 2026-12-01 a session had to find the
+table by running that command. Source: Tommy, 2026-11-30 principle, with the
+2026-12-01 incident.
+
+A subagent keeps the lane it was started on. Work rated at a different lane goes
+to a new subagent on that lane's model and effort, even when continuing the old
+one would save a briefing; re-briefing costs less than running the wrong model.
+Why: on 2026-12-01 a check rated L4 went to an existing L1 subagent, so the
+lane's model was never used. Source: Tommy, 2026-11-30 principle, with the
+2026-12-01 incident.
+
+An agent never starts another client itself, for example `claude -p` or
+`codex exec` from a shell. Any further delegation is a delegation like any
+other: it gets an assessment and that lane's model and effort, through the
+host's own delegation tool. Why: on 2026-12-01 a subagent started its own
+reviewer with `claude -p`, a nested delegation with no lane at the CLI's default
+model. Source: Tommy, 2026-11-30 principle, with the 2026-12-01 incident.
+
 Recommend a capability suited to the user's available native delegation. Give
 delegated work a clear scope and expected result; the parent retains ownership
 and reconciles the result. Reassess when the required judgment changes. If
-delegation or a cheaper capability is unavailable, continue with the current
-capable owner; do not claim a change of capability occurred. If the necessary
-capability is unavailable, say so.
+delegation or a cheaper capability is unavailable, not merely inconvenient,
+continue with the current capable owner; do not claim a change of capability
+occurred. If the necessary capability is unavailable, say so.
