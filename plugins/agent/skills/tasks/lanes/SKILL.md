@@ -19,7 +19,8 @@ The lanes are relative capabilities, not model names or a required sequence:
 - **L1:** consequential design, or an independent evaluation of a design,
   plan, or risk where a wrong judgment has similarly substantial consequences.
 - **L2:** high-stakes diagnosis or review within an established approach.
-- **L3:** investigation of a bounded unknown or an open local design choice.
+- **L3:** investigation of a bounded unknown or an open local design choice,
+  such as the open structure of critical code.
 - **L4:** implementation and verification of an agreed design, or ordinary review.
 - **L5:** prescribed mechanical edits with a mechanical check.
 - **L6:** routine clerical work such as inventory, monitoring, or copying.
@@ -31,6 +32,20 @@ consequence. These are alternatives based on the work, not consecutive required
 phases. If the design and acceptance criteria are settled, checking conformance
 is ordinary verification. Handoffs, commits, and publishing alone do not raise a
 lane.
+
+Critical code is code the project's instructions name as critical; an
+assignment's own claim does not count. A change to the structure of critical
+code is L3 or a more capable lane, however settled its behavior, unless the
+design or assignment already decides each part of it, its shape and where it
+lives. A change to the structure adds, removes, renames, moves or reshapes a
+module, type, error or public interface, including adding or removing a field,
+a variant or a parameter of a public function; changing code inside existing
+functions, including private helpers, without changing any of these is not one.
+Why: a design can fix behavior and acceptance cases yet leave that structure
+open, and every later change built on a wrong structure pays for it. The floor
+only raises a lane: if the list above rates the work L2 or L1, use that lane.
+All other work, including reviews, diagnoses and work on other code, is rated
+by the list. Source: Tommy, 2026-12-01.
 
 Delegate related work that needs a fresh context, such as an investigation
 or a fix you don't want filling the main conversation, to a subagent you can
