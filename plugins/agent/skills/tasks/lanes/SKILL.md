@@ -19,11 +19,9 @@ The lanes are relative capabilities, not model names or a required sequence:
 - **L1:** consequential design, or an independent evaluation of a design,
   plan, or risk where a wrong judgment has similarly substantial consequences.
 - **L2:** high-stakes diagnosis or review within an established approach.
-- **L3:** investigation of a bounded unknown, or an open local design choice
-  that needs more than ordinary local judgment, such as the open structure of
-  critical code.
-- **L4:** implementation and verification of an agreed design that leaves only
-  ordinary local judgment, or ordinary review.
+- **L3:** investigation of a bounded unknown or an open local design choice,
+  such as the open structure of critical code.
+- **L4:** implementation and verification of an agreed design, or ordinary review.
 - **L5:** prescribed mechanical edits with a mechanical check.
 - **L6:** routine clerical work such as inventory, monitoring, or copying.
 
@@ -35,17 +33,14 @@ phases. If the design and acceptance criteria are settled, checking conformance
 is ordinary verification. Handoffs, commits, and publishing alone do not raise a
 lane.
 
-A design that fixes behavior and acceptance cases can still leave the code's
-structure open: the modules, types, errors and public interface the change adds,
-changes, moves or removes. Choosing that structure is ordinary local judgment,
-so L4, unless the code is critical, meaning the project's instructions name it
-as critical; an assignment's own claim that code is critical does not count.
-Building critical code whose structure is open is at least L3, however settled
-the behavior, because every later change built on a wrong structure pays for
-it, and a structural choice that meets the L1 description is L1. Building
-critical code whose structure the design or assignment names is L4. Reviewing,
-diagnosing or editing critical code is rated by that work, as above.
-Source: Tommy, 2026-12-01.
+Critical code is code the project's instructions name as critical; an
+assignment's own claim does not count. Building or restructuring critical code
+is at least L3, however settled its behavior, unless the design or assignment
+names every module, type, error and public interface the change adds, changes,
+moves or removes. Why: a design can fix behavior and acceptance cases yet leave
+that structure open, and every later change built on a wrong structure pays for
+it. This floor only raises a lane: work the list above rates higher stays
+higher. Source: Tommy, 2026-12-01.
 
 Delegate related work that needs a fresh context, such as an investigation
 or a fix you don't want filling the main conversation, to a subagent you can
