@@ -35,16 +35,16 @@ lane.
 
 Critical code is code the project's instructions name as critical; an
 assignment's own claim does not count. A change to the structure of critical
-code, adding, removing, moving or reshaping a module, type, error or public
-interface, is L3 or a more capable lane, however settled its behavior, unless
-the design or assignment already decides each of those changes, including
-where each item lives. Why: a design can fix behavior and acceptance cases yet
-leave that structure open, and every later change built on a wrong structure
-pays for it. Editing a body or a value inside existing modules and types is not
-a change to the structure. Everything else, including reviews, diagnoses and
-all work on other code, is rated by the list above, and the floor only raises
-a lane: if the list rates the work L2 or L1, use that lane.
-Source: Tommy, 2026-12-01.
+code is L3 or a more capable lane, however settled its behavior, unless the
+design or assignment already decides each part of it, its shape and where it
+lives. A change to the structure adds, removes, renames, moves or reshapes a
+module, type, error or public interface, including adding or removing a field,
+a variant or a parameter; changing code inside existing functions, or the value
+of a constant, is not one. Why: a design can fix behavior and acceptance cases
+yet leave that structure open, and every later change built on a wrong
+structure pays for it. The floor only raises a lane: if the list above rates the
+work L2 or L1, use that lane. All other work, including reviews, diagnoses and
+work on other code, is rated by the list. Source: Tommy, 2026-12-01.
 
 Delegate related work that needs a fresh context, such as an investigation
 or a fix you don't want filling the main conversation, to a subagent you can
