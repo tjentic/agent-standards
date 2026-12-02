@@ -15,5 +15,5 @@ judgement is a task, under `skills/tasks/`.
 | [`agent:instruction-files`](plugins/agent/skills/conventions/instruction-files/SKILL.md) | Pairing `AGENTS.md` and `CLAUDE.md` |
 | [`agent:naming`](plugins/agent/skills/conventions/naming/SKILL.md) | Plain names for files, commands, flags, types and variables |
 
-Use the optional `agent:lanes` skill to choose appropriate capability for a
-piece of agent work. [Read the skill](plugins/agent/skills/tasks/lanes/SKILL.md).
+Run the `agent:lanes` task before each delegation of agent work, to choose its
+capability lane. [Read the skill](plugins/agent/skills/tasks/lanes/SKILL.md).
