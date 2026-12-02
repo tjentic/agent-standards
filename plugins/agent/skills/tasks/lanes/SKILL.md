@@ -56,13 +56,13 @@ separate session, a handoff, only for truly separate work: a different item or
 goal. Source: Tommy, 2026-11-29 and 2026-12-02.
 
 Each item has one owning session, the one TJ has bound to it. Its work stays
-there, even when the user
-asks for a handoff: say so, and offer a subagent. Hand an item you own to
-another session only when your context is spent, with `--successor` added to
-the usual `tj handoff ITEM --next ACTION --lane LANE --reason 'WHY'`, then stop
-working on it. Why: on 2026-12-02 a session handed its own design
-item to a new tab and carried on with unrelated work, leaving two tabs on one
-item. TJ refuses that handoff without `--successor`. Source: Tommy, 2026-12-02.
+there, even when the user asks for a handoff: say so, and offer a subagent.
+Hand an item you own to another session only when your context is spent, with
+`--successor` added to the usual `tj handoff ITEM --next ACTION --lane LANE
+--reason 'WHY'`, then stop working on it. Why: on 2026-12-02 a session handed
+its own design item to a new tab and carried on with unrelated work, leaving
+two tabs on one item. TJ refuses that handoff without `--successor`. Source:
+Tommy, 2026-12-02.
 
 The model and effort for a lane come from TJ's lane table, which
 `tj-listener lanes` prints for the current client. Pass both on the delegation
