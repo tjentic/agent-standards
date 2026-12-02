@@ -49,11 +49,18 @@ by the list. Source: Tommy, 2026-12-01.
 
 Delegate related work that needs a fresh context, such as an investigation
 or a fix you don't want filling the main conversation, to a subagent you can
-message and follow. Start a separate session, a handoff, only for truly
-separate work that diverges from the current goal. Building something new and
-self-contained, such as a new repository, is delegated the same way, so the
-conversation that asked for it keeps its context for coordinating and review.
-Source: Tommy, 2026-11-29.
+message and follow. Building something new and self-contained for the current
+goal, such as a new repository, also goes to a subagent, so the conversation
+that asked for it keeps its context for coordinating and review. Start a
+separate session, a handoff, only for truly separate work: a different item or
+goal. Source: Tommy, 2026-11-29.
+
+Each item has one owning session, and its work stays there, even when the user
+asks for a handoff: say so, and offer a subagent. Hand an item you own to a new
+session only when your context is spent, with `tj handoff ITEM --successor`,
+then stop working on it. Why: on 2026-12-02 a session handed its own design
+item to a new tab and carried on with unrelated work, leaving two tabs on one
+item. TJ refuses that handoff without `--successor`. Source: Tommy, 2026-12-02.
 
 The model and effort for a lane come from TJ's lane table, which
 `tj-listener lanes` prints for the current client. Pass both on the delegation
