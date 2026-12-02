@@ -25,6 +25,11 @@ Owns selecting a repository's standards and plugins: when to select them and whe
   even as an option. Why: a plugin installed for the user loaded a personal profile in employer repositories,
   and an agent later proposed a personal repository that would add its plugins to every session. Source: TJ
   Agents; Tommy, 2026-11-29 ("it should NEVER be a global local setup").
+- The one plugin no repository chooses is `design`, the rules for requirements and design before code:
+  TJentic adds it to every session itself, at the marketplace's pin, and no setting removes it. Until TJentic
+  does, every repository selects it like any other plugin. Why: those rules must hold in every repository,
+  and they failed exactly where nothing selected them. `design` is generic, so it carries nothing a project
+  didn't choose. Source: Tommy, 2026-12-02.
 - A personal selection stays in its clone, so a fresh clone does not have it: select it again in that
   repository on a new machine. It is the one choice [machine-agnostic](../machine-agnostic/SKILL.md) leaves outside the
   repository. Source: Tommy, 2026-11-29.
