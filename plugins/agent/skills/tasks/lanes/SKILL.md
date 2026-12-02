@@ -55,8 +55,8 @@ that asked for it keeps its context for coordinating and review. Start a
 separate session, a handoff, only for truly separate work: a different item or
 goal. Source: Tommy, 2026-11-29 and 2026-12-02.
 
-Each item has one owning session: the one that started it, received it in a
-handoff or bound it with `tj workflow`. Its work stays there, even when the user
+Each item has one owning session, the one TJ has bound to it. Its work stays
+there, even when the user
 asks for a handoff: say so, and offer a subagent. Hand an item you own to
 another session only when your context is spent, with `--successor` added to
 the usual `tj handoff ITEM --next ACTION --lane LANE --reason 'WHY'`, then stop
