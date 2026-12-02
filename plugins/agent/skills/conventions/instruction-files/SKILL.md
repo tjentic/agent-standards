@@ -23,8 +23,8 @@ Owns how a repository gives Claude Code, Codex and other agents one set of instr
   repositories its owner did not own.
 
 ```text
-docs/AGENTS.md   the instructions
-docs/CLAUDE.md   @AGENTS.md
+tj/AGENTS.md     the instructions for the code under tj/
+tj/CLAUDE.md     @AGENTS.md
 ```
 
 ## Check
