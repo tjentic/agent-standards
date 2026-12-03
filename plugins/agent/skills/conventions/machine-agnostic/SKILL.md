@@ -26,7 +26,7 @@ Owns where a fix, a choice and anything else a run depends on may live.
   credential store and can enrol it again on another machine. Source: TJ Agents `base:machine-agnostic`.
 - Agent memory holds only temporary notes: the state of work in progress, or a fact that will stop being
   true. A rule meant to last, such as a lesson that should change how every agent works, goes into the
-  project's instructions or the publisher that owns the subject (`template:placement` says which) when it is
+  project's instructions or the publisher that owns the subject (`template:plugin-scope` says which) when it is
   learned, never into memory. Why: agent memory belongs to one profile on one machine, so a rule kept there
   binds no other agent, machine or contributor. Source: Tommy, 2026-11-29.
 - Plugins load only in a repository that selects them. [Project setup](../project-setup/SKILL.md) owns where a
