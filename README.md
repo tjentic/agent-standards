@@ -14,9 +14,5 @@ judgement is a task, under `skills/tasks/`.
 | [`agent:project-setup`](plugins/agent/skills/conventions/project-setup/SKILL.md) | Selecting a repository's standards and plugins, and where the selection lives |
 | [`agent:instruction-files`](plugins/agent/skills/conventions/instruction-files/SKILL.md) | Pairing `AGENTS.md` and `CLAUDE.md` |
 | [`agent:naming`](plugins/agent/skills/conventions/naming/SKILL.md) | Plain names for files, commands, flags, types and variables |
-
-Run the `agent:lanes` task before each delegation of agent work, to choose its
-capability lane. [Read the skill](plugins/agent/skills/tasks/lanes/SKILL.md).
-
-Run the `agent:mistakes` task when the user points out a mistake, to find its
-causes and route each fix. [Read the skill](plugins/agent/skills/tasks/mistakes/SKILL.md).
+| [`agent:lanes`](plugins/agent/skills/tasks/lanes/SKILL.md) | Task: choosing the capability lane before each delegation of agent work |
+| [`agent:mistakes`](plugins/agent/skills/tasks/mistakes/SKILL.md) | Task: finding a pointed-out mistake's causes and routing each fix |
