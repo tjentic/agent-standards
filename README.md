@@ -17,3 +17,6 @@ judgement is a task, under `skills/tasks/`.
 
 Run the `agent:lanes` task before each delegation of agent work, to choose its
 capability lane. [Read the skill](plugins/agent/skills/tasks/lanes/SKILL.md).
+
+Run the `agent:mistakes` task when the user points out a mistake, to find its
+causes and route each fix. [Read the skill](plugins/agent/skills/tasks/mistakes/SKILL.md).
