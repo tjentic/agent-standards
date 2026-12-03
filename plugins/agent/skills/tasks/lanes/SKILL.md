@@ -55,19 +55,18 @@ that asked for it keeps its context for coordinating and review. Start a
 separate session, a handoff, only for truly separate work: a different item or
 goal. Source: Tommy, 2026-11-29 and 2026-12-02.
 
-Each item has one owning session, the one TJ has bound to it. Its work stays
-there, even when the user asks for a handoff: say so, and offer a subagent.
-Hand an item you own to another session only when your context is spent, with
-`--successor` added to the usual `tj handoff ITEM --next ACTION --lane LANE
---reason 'WHY'`, then stop working on it. Why: on 2026-12-02 a session handed
-its own design item to a new tab and carried on with unrelated work, leaving
-two tabs on one item. TJ refuses that handoff without `--successor`. Source:
-Tommy, 2026-12-02.
+Each item has one owning session, the one the harness running the agent has
+bound to it. Its work stays there, even when the user asks for a handoff: say
+so, and offer a subagent. Hand an item you own to another session only when
+your context is spent, through the harness's handoff command if it has one,
+marked as the owner's successor, then stop working on it. Why: on 2026-12-02 a
+session handed its own design item to a new tab and carried on with unrelated
+work, leaving two tabs on one item. Source: Tommy, 2026-12-02.
 
-The model and effort for a lane come from TJ's lane table, which
-`tj-listener lanes` prints for the current client. Pass both on the delegation
-and never pick a model yourself. Why: on 2026-12-01 a session had to find the
-table by running that command. Source: Tommy, 2026-11-30 principle, with the
+The model and effort for a lane come from the harness's lane table, if it has
+one; otherwise ask the user. Pass both on the delegation and never pick a
+model yourself. Why: on 2026-12-01 a session had to find the
+table on its own. Source: Tommy, 2026-11-30 principle, with the
 2026-12-01 incident.
 
 A subagent keeps the lane it was started on. Work rated at a different lane goes
