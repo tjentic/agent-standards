@@ -64,8 +64,8 @@ session handed its own design item to a new tab and carried on with unrelated
 work, leaving two tabs on one item. Source: Tommy, 2026-12-02.
 
 The model and effort for a lane come from the harness's lane table, if it has
-one; otherwise from the user's settings. Pass both on the delegation and never
-pick a model yourself. Why: on 2026-12-01 a session had to find the
+one; otherwise ask the user. Pass both on the delegation and never pick a
+model yourself. Why: on 2026-12-01 a session had to find the
 table by running that command. Source: Tommy, 2026-11-30 principle, with the
 2026-12-01 incident.
 
