@@ -7,15 +7,7 @@ description: Use when proposing a name for a file, command, flag, type, variable
 
 Owns how plain a new name is, whatever it names.
 
-## Agreed
-
-- Name something plainly: add no prefix or qualifier that its folder, command or module already says, and pick
-  the shortest name that is clear where it lives. A file in `~/.config/tjentic/` is not
-  `trusted-trackers.toml` or `tj-config.toml`, and a module's items do not repeat the module's name. Why: the
-  location already carries the word, so a repeated prefix makes every use read it twice. Source: Tommy,
-  2026-11-29 ("again what is with the unnecessary prefices like trusted-trackers??", a repeat complaint).
-- Before proposing a file, command, flag, type or variable name, read what its surrounding folder, command or
-  module already says and drop the words that duplicate it. Source: Tommy, 2026-11-29.
+- Pick the shortest name that is clear where it lives. Read what the surrounding folder, command or module already says and leave those words out: a file in `~/.config/tjentic/` is `config.toml`, not `tj-config.toml`, and a module's items omit the module's name.
 
 ```text
 Location: ~/.config/tjentic/
