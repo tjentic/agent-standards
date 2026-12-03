@@ -19,15 +19,15 @@ Owns selecting a repository's standards and plugins: when to select them and whe
 - A repository selects its own plugins, and they load only in that repository: a Rust project loads the Rust
   standards because its own files select them. A selection everyone working on the repository shares is
   committed with it. A personal one, such as a learning plugin in a repository other people share or in an
-  employer's repository, lives in that clone's Git-excluded settings, such as TJentic's `.git/tjentic/`, which
+  employer's repository, lives in that clone's Git-excluded settings, such as the harness's per-clone settings folder under `.git/`, which
   every worktree of the clone shares. Never select a plugin for every repository, through a user-level
   install, user-wide configuration or a personal marketplace added to every session, and never propose one,
   even as an option. Why: a plugin installed for the user loaded a personal profile in employer repositories,
   and an agent later proposed a personal repository that would add its plugins to every session. Source: TJ
   Agents; Tommy, 2026-11-29 ("it should NEVER be a global local setup").
 - The one plugin no repository chooses is `design`, the rules for requirements and design before code:
-  TJentic adds it to every session itself, at the marketplace's pin, and no setting removes it. Until TJentic
-  does, every repository selects it like any other plugin. Why: those rules must hold in every repository,
+  a harness may add it to every session itself, at the marketplace's pin, with no setting to remove it.
+  Where the harness doesn't, every repository selects it like any other plugin. Why: those rules must hold in every repository,
   and they failed exactly where nothing selected them. `design` is generic, so it carries nothing a project
   didn't choose. Source: Tommy, 2026-12-02.
 - A personal selection stays in its clone, so a fresh clone does not have it: select it again in that
