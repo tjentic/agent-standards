@@ -66,7 +66,7 @@ work, leaving two tabs on one item. Source: Tommy, 2026-12-02.
 The model and effort for a lane come from the harness's lane table, if it has
 one; otherwise ask the user. Pass both on the delegation and never pick a
 model yourself. Why: on 2026-12-01 a session had to find the
-table by running that command. Source: Tommy, 2026-11-30 principle, with the
+table on its own. Source: Tommy, 2026-11-30 principle, with the
 2026-12-01 incident.
 
 A subagent keeps the lane it was started on. Work rated at a different lane goes
