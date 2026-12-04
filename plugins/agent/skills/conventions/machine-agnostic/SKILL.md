@@ -12,7 +12,7 @@ Owns where a fix, a choice and anything else a run depends on may live.
 - Create anything that must exist locally, such as tools, generated configuration, caches or a secret's local copy, with a scripted command its owner ships, so re-running it on a new machine rebuilds it.
 - Treat a secret's issuer as its source of truth. The owner's setup command enrols the local copy in the OS credential store and can enrol it again on another machine.
 - Keep only temporary notes in agent memory: the state of work in progress, or a fact that will stop being true. Leave the user's global instruction files, such as `~/AGENTS.md`, `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`, to the user. Put a lasting rule for how agents work, such as a lesson that should change how every agent works, in the project's instructions or the publisher that owns the subject (`template:plugin-scope` says which) when it is learned.
-- Put a lasting rule that binds only the user, such as how terse replies are, in the user's personal publisher, which the harness loads in every session. Where the user has none, ask them where it goes.
+- Put a lasting rule that binds only the user, such as how terse replies are, in the user's personal publisher, or ask them where it goes when they have none.
 - Plugins load only in a repository that selects them; [project setup](../project-setup/SKILL.md) owns where a selection lives, including a personal one kept in the clone.
 - Make anything agents use, such as a skill, script, tool or setup step, work in every agent client the project supports, such as Claude Code and Codex. Where a client can't support it, the tool says so when run there and the project records the gap.
 - Verify a setup change from a fresh clone with a clean user profile.
