@@ -12,7 +12,7 @@ Owns how plain a new name is, whatever it names.
 ```text
 Location: ~/.config/tjentic/
 Not:      trusted-trackers.toml, tj-config.toml
-Instead:  config.toml, or azure.toml when it holds only Azure settings
+Instead:  config.toml
 ```
 
 ## Check
