@@ -20,6 +20,6 @@ A structural change to code the project names as critical, adding, removing, ren
 
 Take the model and effort from the harness's lane table, or ask the user, and pass both on every delegation, including one from a subagent. A subagent keeps its lane; work at another lane goes to a new subagent.
 
-Delegate related work that needs a fresh context to a subagent you can follow, and keep ownership of its result. Tell a delegated agent to stop everything it started in the background before it reports done. Parts of your own goal are your own work, even when each has its own work item; a different goal goes to a separate session.
+Delegate related work that needs a fresh context to a subagent you can follow, and keep ownership of its result. Tell a delegated agent to stop everything it started in the background before it reports done. Delegate the parts of your own goal to subagents, even when each part has its own work item; hand a different goal to a separate session.
 
 If the needed capability is unavailable, say so and continue with the current one.
