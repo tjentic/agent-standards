@@ -19,8 +19,9 @@ Route each fix by cause:
 
 - **Skill defect:** fix it in its publisher now, through a subagent chosen with `agent:lanes` or a handoff if it is separate work, or defer it as a work item in the publisher's tracker.
 - **Harness gap:** report it to the harness, through its own reporting tool if it has one, otherwise as a work item in its tracker.
-- **Prompt wording:** tell the user in one sentence what the wording invited and a better phrasing, and record it, paraphrased, where the harness keeps prompting notes. Where it keeps none, give the note to the user in your reply and say it wasn't recorded.
+- **Prompt wording:** tell the user in one sentence what the wording invited and a better phrasing, and record it, paraphrased, where the harness keeps the user's prompting notes. Where it keeps none, give the note to the user in your reply and say it wasn't recorded.
 - **Agent error:** say so plainly.
+- **Something else:** name its owner and tell the user.
 
 Report each cause with its evidence, then correct the work.
 
