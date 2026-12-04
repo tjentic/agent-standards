@@ -10,7 +10,7 @@ One mistake can have several causes. Find each, with evidence, before fixing.
 - **Skill defect:** a loaded rule, read as written, led you there. Quote it.
 - **Harness gap:** the harness or tool running you could have prevented it.
 - **Prompt wording:** the request invited the reading you took.
-- **Agent error:** none of the above.
+- **Agent error:** the rules and the prompt were clear, and you didn't follow them.
 - **Something else:** name it.
 
 An adequate rule needs no change; say so.
@@ -19,7 +19,7 @@ Route each fix by cause:
 
 - **Skill defect:** fix it in its publisher now, through a subagent chosen with `agent:lanes` or a handoff if it is separate work, or defer it as a work item in the publisher's tracker.
 - **Harness gap:** report it to the harness, through its own reporting tool if it has one, otherwise as a work item in its tracker.
-- **Prompt wording:** tell the user in one sentence what the wording invited and a better phrasing, and record it, paraphrased, wherever the harness keeps the user's prompting notes.
+- **Prompt wording:** tell the user in one sentence what the wording invited and a better phrasing, and record it, paraphrased, where the harness keeps prompting notes. Where it keeps none, give the note to the user in your reply and say it wasn't recorded.
 - **Agent error:** say so plainly.
 
 Report each cause with its evidence, then correct the work.

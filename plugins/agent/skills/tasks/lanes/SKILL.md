@@ -16,10 +16,10 @@ Rate the judgment the work needs now and pick the least capable lane that does i
 
 Checking conformance to a settled design is L4. A handoff, commit or publish leaves the lane unchanged.
 
-A structural change to code the project names as critical, adding, removing, renaming, moving or reshaping a module, type, error or public interface, is at least L3 unless the design already decides its shape and place.
+A structural change to code the project names as critical, adding, removing, renaming, moving or reshaping a module, type, error or public interface, is at least L3 unless the design or task already decides each part of it, its shape and where it lives.
 
 Take the model and effort from the harness's lane table, or ask the user, and pass both on every delegation, including one from a subagent. A subagent keeps its lane; work at another lane goes to a new subagent.
 
 Delegate related work that needs a fresh context to a subagent you can follow, and keep ownership of its result. Tell a delegated agent to stop everything it started in the background before it reports done. A different item or goal goes to a separate session.
 
-If the needed capability is unavailable, say so and continue with the current one.
+If a cheaper lane is unavailable, continue with the current one. If the needed lane is unavailable, say so rather than carry on with a weaker model.
