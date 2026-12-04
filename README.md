@@ -10,7 +10,7 @@ judgement is a task, under `skills/tasks/`.
 | Skill | What it covers |
 | --- | --- |
 | [`agent:solution-assessment`](plugins/agent/skills/conventions/solution-assessment/SKILL.md) | Surveying for a maintained library before writing general-purpose code |
-| [`agent:machine-agnostic`](plugins/agent/skills/conventions/machine-agnostic/SKILL.md) | Shipping fixes and setup through the repository, never as local tweaks |
+| [`agent:machine-agnostic`](plugins/agent/skills/conventions/machine-agnostic/SKILL.md) | Shipping fixes and setup through the repository, never as local tweaks, and where a lasting rule goes, never the user's global instruction files |
 | [`agent:project-setup`](plugins/agent/skills/conventions/project-setup/SKILL.md) | Selecting a repository's standards and plugins, and where the selection lives |
 | [`agent:instruction-files`](plugins/agent/skills/conventions/instruction-files/SKILL.md) | Pairing `AGENTS.md` and `CLAUDE.md` |
 | [`agent:naming`](plugins/agent/skills/conventions/naming/SKILL.md) | Plain names for files, commands, flags, types and variables |

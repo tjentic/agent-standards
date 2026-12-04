@@ -1,6 +1,6 @@
 ---
 name: machine-agnostic
-description: Use when shipping a fix, setup step, secret, tool or anything else a run depends on, or when deciding whether a lesson belongs in agent memory, so the result works from a fresh clone on any machine and in every agent client the project supports.
+description: Use when shipping a fix, setup step, secret, tool or anything else a run depends on, or when deciding where a rule or lesson goes, including agent memory or a user's global instruction file such as `~/AGENTS.md`, so the result works from a fresh clone on any machine and in every agent client the project supports.
 ---
 
 # Machine-agnostic
@@ -11,7 +11,8 @@ Owns where a fix, a choice and anything else a run depends on may live.
 - Ship every fix, yours or the user's, through the repository that owns the behavior: its code, configuration or installer, such as `install.sh` and `install.ps1`.
 - Create anything that must exist locally, such as tools, generated configuration, caches or a secret's local copy, with a scripted command its owner ships, so re-running it on a new machine rebuilds it.
 - Treat a secret's issuer as its source of truth. The owner's setup command enrols the local copy in the OS credential store and can enrol it again on another machine.
-- Keep only temporary notes in agent memory: the state of work in progress, or a fact that will stop being true. Put a lasting rule, such as a lesson that should change how every agent works, in the project's instructions or the publisher that owns the subject (`template:plugin-scope` says which) when it is learned.
+- Keep only temporary notes in agent memory: the state of work in progress, or a fact that will stop being true. Leave the user's global instruction files, such as `~/AGENTS.md`, `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`, to the user. Put a lasting rule for how agents work, such as a lesson that should change how every agent works, in the project's instructions or the publisher that owns the subject (`template:plugin-scope` says which) when it is learned.
+- Put a lasting rule that binds only the user, such as how terse replies are, in the user's personal publisher, or ask them where it goes when they have none.
 - Plugins load only in a repository that selects them; [project setup](../project-setup/SKILL.md) owns where a selection lives, including a personal one kept in the clone.
 - Make anything agents use, such as a skill, script, tool or setup step, work in every agent client the project supports, such as Claude Code and Codex. Where a client can't support it, the tool says so when run there and the project records the gap.
 - Verify a setup change from a fresh clone with a clean user profile.
@@ -24,4 +25,4 @@ Fix: the installer installs or checks Python 3.12, so a fresh clone plus the ins
 
 ## Check
 
-Check that it ships through the repository and works from a fresh clone in each supported client.
+Check that it ships through the repository and works from a fresh clone in each supported client, that every lasting rule for how agents work went into the project's instructions, its publisher or the user's personal publisher, and that the global instruction files were left to the user.
