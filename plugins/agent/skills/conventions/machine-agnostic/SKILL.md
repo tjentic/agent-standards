@@ -11,7 +11,7 @@ Owns where a fix, a choice and anything else a run depends on may live.
 - Ship every fix, yours or the user's, through the repository that owns the behavior: its code, configuration or installer, such as `install.sh` and `install.ps1`.
 - Create anything that must exist locally, such as tools, generated configuration, caches or a secret's local copy, with a scripted command its owner ships, so re-running it on a new machine rebuilds it.
 - Treat a secret's issuer as its source of truth. The owner's setup command enrols the local copy in the OS credential store and can enrol it again on another machine.
-- Keep only temporary notes in agent memory and in the user's global instruction files, such as `~/AGENTS.md`, `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`: the state of work in progress, a fact that will stop being true, or how that machine is set up. Never add, change or propose a rule there. Put a lasting rule, such as a lesson that should change how every agent works, in the project's instructions or the publisher that owns the subject (`template:plugin-scope` says which) when it is learned.
+- Keep only temporary notes in agent memory: the state of work in progress, or a fact that will stop being true. The user's global instruction files, such as `~/AGENTS.md`, `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`, are the user's own: they hold the user's personal preferences and how that machine is set up, which the user edits. Put a lasting rule for how agents work, such as a lesson that should change how every agent works, in the project's instructions or the publisher that owns the subject (`template:plugin-scope` says which) when it is learned.
 - Plugins load only in a repository that selects them; [project setup](../project-setup/SKILL.md) owns where a selection lives, including a personal one kept in the clone.
 - Make anything agents use, such as a skill, script, tool or setup step, work in every agent client the project supports, such as Claude Code and Codex. Where a client can't support it, the tool says so when run there and the project records the gap.
 - Verify a setup change from a fresh clone with a clean user profile.
@@ -24,4 +24,4 @@ Fix: the installer installs or checks Python 3.12, so a fresh clone plus the ins
 
 ## Check
 
-Check that it ships through the repository and works from a fresh clone in each supported client, and that no lasting rule went into agent memory or a global instruction file.
+Check that it ships through the repository and works from a fresh clone in each supported client, and that every lasting rule for how agents work went into the project's instructions or its publisher.
