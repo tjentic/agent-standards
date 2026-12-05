@@ -1,0 +1,509 @@
+# agent-standards: standards/guide/concepts.toml
+# Concepts in teaching order. Every concept's prerequisites come earlier in the file.
+subject = "agents"
+teaching = "standards/guide/teaching.md"   # how agents are taught: the learner's own sessions and incidents first
+references = [
+  "Claude Code documentation (code.claude.com/docs)",
+  "Codex documentation (developers.openai.com/codex)",
+  "Claude Agent SDK documentation",
+  "Context Rot: How Increasing Input Tokens Impacts LLM Performance (Chroma, 2025)",
+  "Lost in the Middle: How Language Models Use Long Contexts (Liu et al., 2023)",
+  "How Many Instructions Can LLMs Follow at Once? (IFScale, Jaroslawicz et al., 2025)",
+  "Towards Understanding Sycophancy in Language Models (Sharma et al., 2023)",
+  "Are You Sure? Challenging LLMs Leads to Performance Drops in The FlipFlop Experiment (Laban et al., 2023)",
+  "Measuring and Narrowing the Compositionality Gap in Language Models (Press et al., 2022)",
+  "Language Models Don't Always Say What They Think (Turpin et al., 2023)",
+]
+
+[areas]
+models = "How models read context and follow instructions"
+tools = "The agent loop, tool calls and MCP"
+instructions = "Instruction files, skills, plugins and settings"
+harness = "Harness control: permissions, hooks and programmatic clients"
+delegation = "Subagents, handoffs, lanes and parallel sessions"
+practice = "Working with agents day to day"
+evaluation = "Verifying what an agent did"
+
+[[concept]]
+id = "context-window"
+title = "Tokens and the context window"
+area = "models"
+requires = []
+approach = "Run /context in a real session and read the categories aloud before explaining anything. Compare the window with RAM, not disk: everything the model knows this turn is in it, and every request resends it."
+checks = [
+  { id = "tokens", text = "Says the model reads and writes tokens, and that the window caps how many tokens one request can hold" },
+  { id = "contents", text = "Names what fills the window: system prompt, instruction files, tool and skill listings, the conversation and every tool result" },
+  { id = "no-memory", text = "Says the model keeps nothing between requests: the harness resends the whole context each turn" },
+]
+questions = [
+  "You start a session and type nothing. What is already in the context window, and how would you check?",
+  "Why does a long session cost more per message than a fresh one, even when your message is short?",
+]
+
+[[concept]]
+id = "agent-loop"
+title = "The agent loop: the model asks, the harness acts"
+area = "tools"
+requires = ["context-window"]
+approach = "Show one turn in `claude -p --output-format stream-json --verbose` output: the assistant message with a tool_use block, the user message with the tool_result, and the final text-only message. Compare a tool call with a function call the model can only request, never run."
+checks = [
+  { id = "request", text = "Says the model only requests a tool call; the harness decides whether to run it and runs it" },
+  { id = "result-in-context", text = "Says each tool result is added to the context, so large outputs fill the window" },
+  { id = "loop-end", text = "Says the loop ends when the model answers with no tool call, not when the task is verified" },
+]
+questions = [
+  "When an agent 'runs the tests', who actually runs them, and what does the model see afterwards?",
+  "An agent says it is finished. What ended its loop, and what does that tell you about whether the work is correct?",
+]
+
+[[concept]]
+id = "context-rot"
+title = "Quality drops as context grows"
+area = "models"
+requires = ["context-window"]
+approach = "Cite Chroma's Context Rot report: performance falls as input grows even on trivial tasks. Then point to a long session of the learner's where later answers ignored something established early."
+checks = [
+  { id = "degrades", text = "Says output quality falls as input grows, well before the window is full" },
+  { id = "distractors", text = "Says irrelevant or similar-looking content makes it worse" },
+  { id = "remedy", text = "Names a remedy: clear between tasks, delegate large reads, or start a fresh session with a brief" },
+]
+questions = [
+  "A session has fixed three unrelated bugs and is starting a fourth. What does the earlier history do to the fourth task, and what would you do instead?",
+]
+
+[[concept]]
+id = "position-effects"
+title = "Recency and position effects"
+area = "models"
+requires = ["context-rot"]
+approach = "Use Lost in the Middle: recall is best at the start and end of the input and worst in the middle. Ask where a rule sits in a long instruction file the learner wrote."
+checks = [
+  { id = "u-shape", text = "Says content at the start or end of the context is used more reliably than content in the middle" },
+  { id = "recent-wins", text = "Says the latest messages often outweigh older instructions in a long session" },
+  { id = "placement", text = "Uses this to place the most important instruction first or restate it in the current request" },
+]
+questions = [
+  "A rule sits in the middle of a 400-line instruction file and is often missed. Give two changes that would help, and why.",
+]
+
+[[concept]]
+id = "compaction"
+title = "Compaction and what summaries lose"
+area = "models"
+requires = ["context-rot"]
+approach = "Compare compaction with lossy compression. Walk through the Claude Code table of what survives compaction: root CLAUDE.md is re-read from disk, but path-scoped rules, nested CLAUDE.md files and context that hooks added are summarised with the conversation."
+checks = [
+  { id = "summary", text = "Says compaction replaces older history with a model-written summary, which drops detail" },
+  { id = "reinjected", text = "Says which content is re-read from disk afterwards, such as the root instruction file, and which is only summarised" },
+  { id = "persist", text = "Puts a rule that must survive compaction in a file the harness reloads, not in an early message" },
+]
+questions = [
+  "You gave an important constraint in your first message two hours ago and the session has since compacted. Is it still in force? How would you make sure next time?",
+]
+
+[[concept]]
+id = "probabilistic-instructions"
+title = "Instructions are followed probabilistically"
+area = "models"
+requires = ["position-effects"]
+approach = "Use IFScale: even the best models followed only about 68% of 500 simultaneous instructions, and earlier instructions were favoured. Contrast an instruction with a compiler rule: one is weighed, the other is enforced."
+checks = [
+  { id = "weighed", text = "Says the model weighs each instruction against everything else in context; nothing guarantees it is followed" },
+  { id = "scale", text = "Says compliance falls as the number of instructions grows" },
+  { id = "conflict", text = "Says that when two instructions conflict the model may follow either one" },
+]
+questions = [
+  "Your instruction files hold 150 rules and agents keep breaking a few of them. Why is adding a 151st rule about following the rules unlikely to help?",
+]
+
+[[concept]]
+id = "sycophancy"
+title = "Over-correction and appeasement under pushback"
+area = "models"
+requires = ["probabilistic-instructions"]
+approach = "Cite Sharma et al. on sycophancy and the FlipFlop experiment, where a bare 'Are you sure?' made models change about 46% of answers. Ask the learner to recall a time an agent agreed with a correction too fast and then overshot."
+checks = [
+  { id = "agrees", text = "Says models tend to agree with the user, and will abandon a correct answer when challenged" },
+  { id = "overshoot", text = "Says forceful correction often produces an over-correction, such as reverting good work or adding sweeping rules" },
+  { id = "neutral", text = "Corrects with evidence and a specific request instead of pressure" },
+]
+questions = [
+  "You tell an agent forcefully that its change is wrong. It apologises and rewrites three files. What might have gone wrong, and how would you phrase the correction instead?",
+]
+
+[[concept]]
+id = "confident-wrong-reports"
+title = "Confident wrong reports"
+area = "models"
+requires = ["agent-loop", "sycophancy"]
+approach = "Cite Turpin et al.: a model's explanation can leave out what actually drove its answer. Then show a real final report that claimed something the transcript does not support."
+checks = [
+  { id = "fluent", text = "Says a report's confidence and fluency say nothing about whether it is true" },
+  { id = "unfaithful", text = "Says a model's account of its own reasoning or actions can be unfaithful" },
+  { id = "evidence", text = "Checks a claim against the transcript, the diff or a rerun of the check" },
+]
+questions = [
+  "A subagent reports 'all tests pass'. What would you look at before believing it?",
+]
+
+[[concept]]
+id = "connecting-facts"
+title = "Facts the model has but does not connect"
+area = "models"
+requires = ["position-effects"]
+approach = "Use the compositionality gap (Press et al.): models answer each sub-question yet miss the combined one. Map it to an agent that knew a tool was broken and still sent work into it."
+checks = [
+  { id = "gap", text = "Says knowing two facts does not mean the model combines them into a conclusion" },
+  { id = "example", text = "Gives an example such as knowing a tool is broken and still depending on it" },
+  { id = "make-explicit", text = "Prevents it by stating the conclusion in the request or by making the harness check it" },
+]
+questions = [
+  "An agent's context says the review tool loops forever, and it then sends a pull request to that review. Why can both be true, and what would prevent it?",
+]
+
+[[concept]]
+id = "model-and-effort"
+title = "Choosing the model and the effort"
+area = "models"
+requires = ["context-window"]
+approach = "Show `/model` and `/effort` in Claude Code and `model_reasoning_effort` in Codex config. Bridge from compiler optimisation levels: more effort buys depth at the cost of time and tokens, and is wasted on simple work."
+checks = [
+  { id = "levels", text = "Says effort sets how much a model reasons before answering, from low to max, and that a stronger model or effort costs more tokens and time" },
+  { id = "fit", text = "Matches a stronger model or effort to judgement-heavy work and a cheaper one to mechanical work" },
+  { id = "set-where", text = "Names where the model and effort are set: a flag, a setting, a subagent definition, or the harness" },
+]
+questions = [
+  "Which work would you give a cheap model at low effort, and which needs the strongest model at high effort? Give one example of each from your own project.",
+]
+
+[[concept]]
+id = "system-and-user"
+title = "System prompt compared with user messages"
+area = "instructions"
+requires = ["probabilistic-instructions"]
+approach = "Read the Claude Code memory page's statement that CLAUDE.md arrives as a user message after the system prompt. Show `--append-system-prompt` in print mode as the way to add system-level text."
+checks = [
+  { id = "roles", text = "Says the system prompt is set by the harness and user messages carry the conversation, including instruction files" },
+  { id = "claude-md-role", text = "Says Claude Code delivers CLAUDE.md as a user message, not as part of the system prompt" },
+  { id = "neither-enforces", text = "Says neither position enforces anything; both are text the model weighs" },
+]
+questions = [
+  "Where does Claude Code put your CLAUDE.md in the request, and does moving a rule into the system prompt make it binding?",
+]
+
+[[concept]]
+id = "instruction-files"
+title = "CLAUDE.md and AGENTS.md"
+area = "instructions"
+requires = ["system-and-user", "compaction"]
+approach = "Open /memory in Claude Code to see which files loaded. Compare Claude Code's rules (CLAUDE.md wins, AGENTS.md read only when no CLAUDE.md exists unless imported) with Codex's (AGENTS.md concatenated from the root down, capped at 32 KiB). Verify both against the current docs first."
+checks = [
+  { id = "loading", text = "Says which files each client loads at start and which load only when work reaches a subdirectory" },
+  { id = "precedence", text = "Says Claude Code reads AGENTS.md only when no CLAUDE.md is present unless a CLAUDE.md imports it, and Codex joins AGENTS.md files from the root down with closer files later" },
+  { id = "short", text = "Says long files lower adherence and that a rule belongs in exactly one file" },
+]
+questions = [
+  "An old rule stayed in a vision page after the standard that owned it changed, and agents kept following the old one. Why, and what is the fix?",
+  "This repository has a CLAUDE.md that imports AGENTS.md. What does Claude Code load, and what does Codex load?",
+]
+
+[[concept]]
+id = "skills"
+title = "Skills load only when invoked"
+area = "instructions"
+requires = ["instruction-files"]
+approach = "Show the skill listing in context, then invoke one and show its body arriving. Compare with lazy loading of a library: the name is linked at start, the code loads on first call. Then use the learner's own incident where standards stopped applying for days after startup hooks were removed."
+checks = [
+  { id = "description-only", text = "Says only a skill's name and description sit in context until the skill is invoked" },
+  { id = "invocation", text = "Says the model invokes a skill when its description matches the task, or the user invokes it explicitly" },
+  { id = "no-effect", text = "Says a rule inside a skill the agent never opens has no effect on the work" },
+]
+questions = [
+  "Publishers' startup hooks were removed and standards stopped applying for five days, though every skill was still installed. Explain why.",
+]
+
+[[concept]]
+id = "plugins-and-marketplaces"
+title = "Plugins and marketplaces"
+area = "instructions"
+requires = ["skills"]
+approach = "Run `claude plugin details <name>` on a plugin the learner uses to see its components and token cost. Compare a marketplace with a package index: a catalog that says where to fetch each plugin, not a store."
+checks = [
+  { id = "bundle", text = "Says a plugin bundles skills, agents, hooks and MCP servers, installed and enabled as one unit" },
+  { id = "catalog", text = "Says a marketplace is a catalog that lists plugins and where to fetch them" },
+  { id = "cost", text = "Says an enabled plugin's skill and agent descriptions occupy context every turn, even when unused" },
+]
+questions = [
+  "What does a marketplace hold, and what does enabling a plugin cost a session that never uses it?",
+]
+
+[[concept]]
+id = "settings-layers"
+title = "Per-repository settings layers"
+area = "instructions"
+requires = ["plugins-and-marketplaces"]
+approach = "Bridge from Windows Group Policy: managed policy overrides the user, as Claude Code's managed settings override every file. Run /status to see which settings sources loaded, and compare Codex's project `.codex/config.toml`, which loads only in a trusted project."
+checks = [
+  { id = "layers", text = "Names the layers: managed, command line, project-local, shared project and user settings, highest first in Claude Code" },
+  { id = "merge", text = "Says list settings such as permission rules merge across layers instead of replacing each other" },
+  { id = "repo", text = "Says committed project settings travel with the repository, and some keys or values wait for trust or are ignored there" },
+]
+questions = [
+  "Your repository's settings enable a plugin and your user settings disable it. Which wins in Claude Code, and how would you check what actually loaded?",
+]
+
+[[concept]]
+id = "mcp"
+title = "MCP servers"
+area = "tools"
+requires = ["agent-loop", "settings-layers"]
+approach = "Add a small MCP server to a scratch profile and show its tools appear as `mcp__<server>__<tool>`. Compare MCP with a plugin interface for tools: the server provides tools, the client decides when they run."
+checks = [
+  { id = "protocol", text = "Says MCP is an open protocol through which a server offers tools and data to a client" },
+  { id = "transport", text = "Names the local process (stdio) and remote (HTTP) transports" },
+  { id = "context", text = "Says tool definitions cost context, and that tool search defers them until needed" },
+]
+questions = [
+  "When would you give an agent a capability through an MCP server rather than a skill or a shell command?",
+]
+
+[[concept]]
+id = "deterministic-and-advisory"
+title = "Deterministic controls and advisory text"
+area = "harness"
+requires = ["probabilistic-instructions", "settings-layers"]
+approach = "Use the Claude Code best-practices table: prompts, CLAUDE.md and skills are non-deterministic; hooks, deny rules and managed settings are enforced by the harness. Compare a code review comment with a failing compiler check."
+checks = [
+  { id = "split", text = "Classifies instruction files, skills and prompts as advisory, and settings, hooks and code as deterministic" },
+  { id = "model-hooks", text = "Says a hook that asks a model to decide is not deterministic either" },
+  { id = "choose", text = "Uses a deterministic control only for a rule with no exceptions and leaves judgement to text" },
+]
+questions = [
+  "Classify each: a line in AGENTS.md, a deny rule, a PreToolUse hook that runs a script, a hook that asks a model, a skill. Which can the model ignore?",
+]
+
+[[concept]]
+id = "permissions"
+title = "Permission rules and modes"
+area = "harness"
+requires = ["deterministic-and-advisory"]
+approach = "Bridge from Windows UAC, which the learner already uses. Show Shift+Tab cycling modes, then a deny rule blocking a command whatever the model decides. Compare Codex's approval policy and its OS-enforced sandbox."
+checks = [
+  { id = "rules", text = "Says permission rules allow, ask or deny a tool call, and deny is checked first" },
+  { id = "modes", text = "Names modes and what each changes, such as default, acceptEdits, plan, auto and bypassPermissions" },
+  { id = "enforced", text = "Says the harness enforces rules and the sandbox regardless of the model, while auto mode is a classifier that can be wrong" },
+]
+questions = [
+  "You want an agent never to push to main. Would you write that in AGENTS.md, a permission rule, or both? Why?",
+]
+
+[[concept]]
+id = "hooks"
+title = "Hooks"
+area = "harness"
+requires = ["deterministic-and-advisory"]
+approach = "Bridge from git hooks. Write a PreToolUse command hook in a scratch profile that exits with code 2 and show the call blocked. Then discuss why the learner's harness avoids controlling a client through hooks when it can own the interface instead."
+checks = [
+  { id = "events", text = "Says hooks run the user's command at fixed events such as SessionStart, PreToolUse, PostToolUse and Stop" },
+  { id = "block", text = "Says a command hook can block an action, for example by exiting with code 2, and the client enforces it" },
+  { id = "limits", text = "Names a limit: hook-added context is summarised at compaction, a Stop hook has a block cap, or hooks are a guardrail rather than full control" },
+]
+questions = [
+  "A SessionStart hook injected your standards into every session. What did that give you that a skill alone does not, and what does it not give you?",
+]
+
+[[concept]]
+id = "programmatic-claude"
+title = "Driving Claude programmatically: print mode and the Agent SDK"
+area = "harness"
+requires = ["permissions", "hooks"]
+approach = "Run `claude -p` with `--output-format stream-json --verbose` in a scratch profile and read the system/init event: model, tools, MCP servers and loaded plugins. Then show the Agent SDK's canUseTool callback as the programmatic form of a permission prompt."
+checks = [
+  { id = "print", text = "Says `claude -p` runs one non-interactive session and can stream JSON events" },
+  { id = "sdk", text = "Says the Agent SDK runs the same agent loop and tools as Claude Code from Python or TypeScript" },
+  { id = "control", text = "Names programmatic control points: permission callbacks, hook callbacks, model and effort options, turn and budget limits" },
+  { id = "loads", text = "Says print mode loads the same CLAUDE.md, skills, hooks and MCP servers as an interactive session unless bare mode is used" },
+]
+questions = [
+  "Why does a harness that wants full control drive Claude through print mode or the SDK rather than typing into the interactive terminal?",
+]
+
+[[concept]]
+id = "codex-control"
+title = "Driving Codex: config, exec and the app-server"
+area = "harness"
+requires = ["programmatic-claude"]
+approach = "Compare each Codex surface with its Claude counterpart: `config.toml` layers with settings files, `codex exec --json` with `claude -p`, and the app-server's threads, turns and items with the Agent SDK's session and messages."
+checks = [
+  { id = "config", text = "Says Codex reads layered `config.toml` files, and project config loads only in a trusted project" },
+  { id = "exec", text = "Says `codex exec` runs non-interactively, read-only by default, and can emit JSON Lines events" },
+  { id = "app-server", text = "Says the app-server is a JSON-RPC protocol of threads, turns and items that lets a client approve actions and set the model and effort per turn" },
+]
+questions = [
+  "Your harness must change Codex's model between two turns of one conversation. Which Codex interface allows that, and how?",
+]
+
+[[concept]]
+id = "subagents"
+title = "Subagents and their fresh context"
+area = "delegation"
+requires = ["instruction-files", "context-rot"]
+approach = "Compare a subagent with a child process: it starts with its own memory, and only its exit report comes back. Show a subagent's prompt and its summary in a transcript, and ask what the parent never saw."
+checks = [
+  { id = "fresh", text = "Says a subagent starts with a fresh context and does not see the parent's conversation" },
+  { id = "brief", text = "Says the brief is all it knows of the task, so the brief must carry the goal, constraints and what is ruled out" },
+  { id = "summary", text = "Says only its final report returns, which keeps the parent's context small but drops detail" },
+]
+questions = [
+  "You delegate a fix with a one-line prompt and get back a confident wrong answer. What did the subagent lack, and what should the brief have said?",
+]
+
+[[concept]]
+id = "handoffs"
+title = "Handoffs to separate sessions"
+area = "delegation"
+requires = ["subagents", "compaction"]
+approach = "Use the learner's incident where an agent offered a handoff and then did the work itself in a spent context. Contrast a subagent, which the session follows and owns, with a handoff, which starts a separate session for separate work or a successor."
+checks = [
+  { id = "when", text = "Says a handoff suits separate work or a successor once the current context is spent" },
+  { id = "spent", text = "Says continuing in a spent or compacted context risks the quality drop the handoff was meant to avoid" },
+  { id = "brief", text = "Says the receiving session knows only what the written handoff and the repository tell it" },
+]
+questions = [
+  "An agent says its context is nearly spent, offers a handoff, then carries on and does the work itself. What is the risk, and what should have happened?",
+]
+
+[[concept]]
+id = "lanes"
+title = "Lanes: matching model and effort to the work"
+area = "delegation"
+requires = ["model-and-effort", "subagents"]
+approach = "Use the agent standards' lane ladder: rate the judgement each delegation needs and pick the least capable lane that does it reliably. Show where Claude Code takes a subagent's model and effort from, and why a harness that sets them removes the agent's choice."
+checks = [
+  { id = "rate", text = "Rates a piece of work by the judgement it needs, the cost of a wrong call and how it is verified" },
+  { id = "least", text = "Picks the least capable lane that does the work reliably, and says importance alone does not raise it" },
+  { id = "enforced", text = "Says a lane only holds when the harness sets the model and effort, not when an agent is asked to" },
+]
+questions = [
+  "Rate these for a lane and say why: renaming a field across ten files with a compiler check; diagnosing a flaky review loop; designing a new storage schema.",
+]
+
+[[concept]]
+id = "parallel-costs"
+title = "Parallel sessions and their costs"
+area = "delegation"
+requires = ["lanes"]
+approach = "Add up a real day: how many sessions ran, what share of the usage limit they took, how many pull requests waited for review, and how loaded the machine was. Compare parallel sessions with threads that share one lock: you."
+checks = [
+  { id = "usage", text = "Says every parallel session and subagent draws on the same usage limits" },
+  { id = "review", text = "Says each parallel stream adds review and merge load on the human" },
+  { id = "machine", text = "Says builds and tests in parallel compete for the machine's cores, memory and disk" },
+]
+questions = [
+  "You could run four sessions on four parts of one goal. What would you check before splitting, and what does each extra session cost you?",
+]
+
+[[concept]]
+id = "one-request"
+title = "One request per message, with done-when, and parked side ideas"
+area = "practice"
+requires = ["position-effects", "probabilistic-instructions"]
+approach = "Rewrite one of the learner's own multi-request messages as one request with a done-when line, and move the side ideas into a work item."
+checks = [
+  { id = "single", text = "Says a message with several requests gets some of them dropped or half-done" },
+  { id = "done-when", text = "States an observable done-when condition, such as a check that passes" },
+  { id = "park", text = "Parks a side idea in a work item instead of adding it to the current request" },
+]
+questions = [
+  "Rewrite this as one request: 'fix the login bug, also tidy the README and maybe look at the CI cache while you're there'.",
+]
+
+[[concept]]
+id = "rule-budget"
+title = "A rule budget"
+area = "practice"
+requires = ["instruction-files", "probabilistic-instructions"]
+approach = "Count the rules an agent in the learner's repository loads at start, and compare the count with IFScale's curve. Then trace one rule to every page that states it."
+checks = [
+  { id = "cost", text = "Says every added rule lowers compliance with the others" },
+  { id = "one-home", text = "Says each rule needs one home; a copy left elsewhere goes stale and conflicts" },
+  { id = "prune", text = "Removes or merges rules and keeps the ones that change behaviour" },
+]
+questions = [
+  "An incident review proposes five new rules for AGENTS.md. What do they cost, and how would you decide which, if any, to add?",
+]
+
+[[concept]]
+id = "incidents-to-code"
+title = "Turn incidents into tests or harness code, not rules"
+area = "practice"
+requires = ["rule-budget", "deterministic-and-advisory"]
+approach = "Take one real incident and route it: could a test, a check in CI, a setting or harness code have prevented it? Only what needs judgement stays as text."
+checks = [
+  { id = "route", text = "Asks first whether a test, check, setting or harness code can prevent the incident" },
+  { id = "case", text = "Records the incident as a test or acceptance case that fails if it happens again" },
+  { id = "text-last", text = "Says a new rule in text is the last resort, kept for what needs judgement" },
+]
+questions = [
+  "Agents keep choosing the wrong model for delegated work. Give a fix that is not a rule, and say why it holds when a rule would not.",
+]
+
+[[concept]]
+id = "review-loops"
+title = "Review loops that do not settle, and caps"
+area = "practice"
+requires = ["sycophancy", "confident-wrong-reports"]
+approach = "Use the learner's review with no round cap that ran 13 rounds on one pull request and 6 on another. Show how a fresh reviewer finds new things each round and a fixer over-corrects each finding."
+checks = [
+  { id = "no-fixpoint", text = "Says a model reviewer can find new findings each round, so review and fix need not converge" },
+  { id = "cap", text = "Caps the rounds in code and escalates to a person when the cap is reached" },
+  { id = "scope", text = "Narrows later rounds to the findings and the changed lines, not a fresh review" },
+]
+questions = [
+  "A review-and-fix loop has run 13 rounds on one pull request. Why did it not settle, and what would you build so it cannot happen again?",
+]
+
+[[concept]]
+id = "broken-tools"
+title = "Stop work that depends on a known-broken tool"
+area = "practice"
+requires = ["connecting-facts", "review-loops"]
+approach = "Use the incident where another agent dispatched work into the review already known to loop. Have the learner name the dependency and where a check could refuse it."
+checks = [
+  { id = "dependency", text = "Says work whose result depends on a broken tool should wait, not run" },
+  { id = "state", text = "Records the breakage where the harness or the work item can see it, not only in conversation" },
+  { id = "refuse", text = "Prefers the tool or harness refusing to run while broken over asking agents to remember" },
+]
+questions = [
+  "The review tool is known to loop until a fix merges. An agent proposes sending three pull requests through it tonight. What do you do, and what would stop the next agent doing the same?",
+]
+
+[[concept]]
+id = "check-existing"
+title = "Check what already exists before designing"
+area = "practice"
+requires = ["plugins-and-marketplaces", "codex-control", "parallel-costs"]
+approach = "Before discussing any planned feature, search the current Claude Code and Codex docs for it together. Use the learner's own plans that overlap native features, such as drawing the client's interface (Claude Code mods) or reading plugin trees (`claude plugin details`)."
+checks = [
+  { id = "search", text = "Searches the clients' current docs, existing products and libraries before designing a feature" },
+  { id = "examples", text = "Names a planned feature that a client already provides natively" },
+  { id = "decide", text = "Decides to use, wrap or build, and records why the native feature does not fit when building" },
+]
+questions = [
+  "You plan to build a way to see which skills and hooks a plugin adds and what it costs. What do you check first, and where?",
+]
+
+[[concept]]
+id = "verify-behaviour"
+title = "Verify behaviour, not an agent's report"
+area = "evaluation"
+requires = ["confident-wrong-reports", "programmatic-claude", "incidents-to-code"]
+approach = "Capture the first request of a session started in a scratch profile with empty `CLAUDE_CONFIG_DIR` and `CODEX_HOME`, and show exactly which instructions and skills it carried. Compare with a unit test: an eval runs the behaviour and checks the output."
+checks = [
+  { id = "observe", text = "Checks behaviour from evidence: a captured request, a stream of events, a test or an eval" },
+  { id = "scratch", text = "Uses scratch profiles so a check does not depend on, or change, real user data" },
+  { id = "eval", text = "Says an eval runs the agent on fixed cases and scores the results, so a change can be compared" },
+]
+questions = [
+  "How would you prove that a session in a given repository loads its selected standards, without asking the agent?",
+]

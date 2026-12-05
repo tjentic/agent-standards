@@ -16,3 +16,12 @@ judgement is a task, under `skills/tasks/`.
 | [`agent:naming`](plugins/agent/skills/conventions/naming/SKILL.md) | Plain names for files, commands, flags, types and variables |
 | [`agent:lanes`](plugins/agent/skills/tasks/lanes/SKILL.md) | Task: choosing the capability lane before each delegation of agent work, and when one goal may be split across agents or pull requests |
 | [`agent:mistakes`](plugins/agent/skills/tasks/mistakes/SKILL.md) | Task: finding a pointed-out mistake's causes and routing each fix |
+
+## Learn how agents work
+
+The `agents` learning subject teaches how models and harnesses such as Claude
+Code and Codex behave, so you can steer them, spot features they already
+provide and explain their mistakes. Its [concept map](standards/guide/concepts.toml)
+and [teaching guide](standards/guide/teaching.md) are read by the `learning`
+plugin from [learning standards](https://github.com/tjentic/learning-standards);
+start it with `learning start agents tjentic/agent-standards`.
