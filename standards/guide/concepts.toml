@@ -317,7 +317,7 @@ id = "programmatic-claude"
 title = "Driving Claude programmatically: print mode and the Agent SDK"
 area = "harness"
 requires = ["permissions", "hooks"]
-approach = "Run `claude -p` with `--output-format stream-json` in a scratch profile and read the system/init event: model, tools, MCP servers and loaded plugins. Then show the Agent SDK's canUseTool callback as the programmatic form of a permission prompt."
+approach = "Run `claude -p` with `--output-format stream-json --verbose` in a scratch profile and read the system/init event: model, tools, MCP servers and loaded plugins. Then show the Agent SDK's canUseTool callback as the programmatic form of a permission prompt."
 checks = [
   { id = "print", text = "Says `claude -p` runs one non-interactive session and can stream JSON events" },
   { id = "sdk", text = "Says the Agent SDK runs the same agent loop and tools as Claude Code from Python or TypeScript" },
