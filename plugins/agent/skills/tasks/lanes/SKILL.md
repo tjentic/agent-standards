@@ -22,4 +22,4 @@ Take the model and effort from the harness's lane table, or ask the user, and pa
 
 Delegate related work that needs a fresh context to a subagent you can follow, and keep ownership of its result. Tell a delegated agent to stop everything it started in the background before it reports done. A different item or goal goes to a separate session.
 
-If a cheaper lane is unavailable, continue with the current one and say so. If the needed lane is unavailable, say so and ask the user how to proceed, rather than carry on with a weaker model or effort.
+If a cheaper lane is unavailable, continue with the current one and say so. If a needed lane stronger than the current one is unavailable, say so and ask the user how to proceed, rather than carry on with a weaker model or effort.
