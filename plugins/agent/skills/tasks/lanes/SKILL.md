@@ -20,6 +20,8 @@ A structural change to code the project names as critical, adding, removing, ren
 
 Take the model and effort from the harness's lane table, or ask the user, and pass both on every delegation, including one from a subagent. A subagent keeps its lane; work at another lane goes to a new subagent.
 
-Delegate related work that needs a fresh context to a subagent you can follow, and keep ownership of its result. Tell a delegated agent to stop everything it started in the background before it reports done. Delegate the parts of your own goal to subagents, even when each part has its own work item; hand a different goal to a separate session.
+Delegate related work that needs a fresh context to a subagent you can follow, and keep ownership of its result. Tell a delegated agent to stop everything it started in the background before it reports done. Hand a different goal to a separate session.
+
+Do one goal as one piece, built by one agent in one pull request. Split it across agents or pull requests only when all three hold, and state each answer before splitting: (a) the parts change no file in common, and every interface between them is already merged or written in an accepted design, by name and signature; (b) the machine has a free core and memory for each part's build and tests, and the remaining usage covers each part's full run; (c) the time saved is more than each extra part adds: its own context, build, review loop and relayed interface changes. A dependency table shows order, not independence. Stacking removes waiting, not review. Why: ten parallel agents on one goal spent about half of a monthly plan. Source: Tommy, 2026-12-05.
 
 If a cheaper lane is unavailable, continue with the current one and say so. If a needed lane stronger than the current one is unavailable, say so and ask the user how to proceed, rather than carry on with a weaker model or effort.
