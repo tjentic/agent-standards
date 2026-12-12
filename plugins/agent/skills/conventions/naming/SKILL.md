@@ -7,11 +7,11 @@ description: Use when proposing a name for a file, command, flag, type, variable
 
 Owns how plain a new name is, whatever it names.
 
-- Pick the shortest name that is clear where it lives. Read what the surrounding folder, command or module already says and leave those words out: a file in `~/.config/tjentic/` is `config.toml`, not `tj-config.toml`, and a module's items omit the module's name.
+- Pick the shortest name that is clear where it lives. Read what the surrounding folder, command or module already says and leave those words out: a file in `~/.config/mytool/` is `config.toml`, not `mytool-config.toml`, and a module's items omit the module's name.
 
 ```text
-Location: ~/.config/tjentic/
-Not:      trusted-trackers.toml, tj-config.toml
+Location: ~/.config/mytool/
+Not:      trusted-trackers.toml, mytool-config.toml
 Instead:  config.toml
 ```
 
