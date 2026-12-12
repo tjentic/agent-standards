@@ -1,6 +1,6 @@
 ---
 name: project-setup
-description: Use before writing code in a new repository or a newly adopted language or stack, and whenever selecting, adding or proposing a plugin or standards selection for a repository.
+description: Use when starting code in a new repository, language or stack, or selecting, adding or proposing plugins or standards for a repository.
 ---
 
 # Project setup

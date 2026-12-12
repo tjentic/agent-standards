@@ -1,6 +1,6 @@
 ---
 name: lanes
-description: Choose a capability lane, with its model and effort, before delegating any piece of agent work to a subagent or another session, before splitting one goal across agents or pull requests, and when asked to assess work.
+description: Use when delegating work to a subagent, another session or a workflow, splitting one goal across agents or pull requests, or asked to assess work, to choose its lane, model and effort.
 ---
 
 # Capability lanes

@@ -1,6 +1,6 @@
 ---
 name: instruction-files
-description: Use when creating, moving, renaming, deleting or editing an AGENTS.md or CLAUDE.md file.
+description: Use when creating, editing, moving, renaming or deleting an AGENTS.md or CLAUDE.md file, or adding a rule to one.
 ---
 
 # Agent instruction files
