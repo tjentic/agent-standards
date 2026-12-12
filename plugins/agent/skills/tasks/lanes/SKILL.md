@@ -18,7 +18,7 @@ Checking conformance to a settled design is L4. A handoff, commit or publish lea
 
 A structural change to code the project names as critical, adding, removing, renaming, moving or reshaping a module, type, error or public interface, is at least L3 unless the design or task already decides each part of the change, its shape and where it lives.
 
-Take the model and effort from the project's lane table, or ask the user, and pass both on every delegation, including one from a subagent. A subagent keeps its lane; work at another lane goes to a new subagent.
+Take the model and effort from the lane table in the project's instructions or the tool running you, otherwise ask the user, and pass both on every delegation, including one from a subagent. A subagent keeps its lane; work at another lane goes to a new subagent.
 
 Delegate related work that needs a fresh context to a subagent you can follow, and keep ownership of its result. Tell a delegated agent to stop everything it started in the background before it reports done. Hand a different goal to a separate session.
 
