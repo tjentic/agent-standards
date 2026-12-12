@@ -1,6 +1,6 @@
 ---
 name: machine-agnostic
-description: Use when shipping a fix, setup step, secret, tool or anything else a run depends on, or when deciding where a rule or lesson goes, including agent memory or a user's global instruction file such as `~/AGENTS.md`, so the result works from a fresh clone on any machine and in every agent client the project supports.
+description: Use when fixing, adding or changing setup, configuration, a script, secret, tool or anything else a run depends on, or saving a rule, lesson or memory note, so it works from a fresh clone on any machine and client.
 ---
 
 # Machine-agnostic

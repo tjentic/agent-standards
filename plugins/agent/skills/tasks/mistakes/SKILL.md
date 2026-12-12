@@ -1,6 +1,6 @@
 ---
 name: mistakes
-description: Use when the user points out a mistake you made, to find its causes, route each fix to its owner and correct the work.
+description: Use when handling a mistake the user points out in your work, such as "that's wrong" or "you broke it", to find its causes, route each fix to its owner and correct the work.
 ---
 
 # Mistakes

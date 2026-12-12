@@ -1,6 +1,6 @@
 ---
 name: naming
-description: Use when proposing a name for a file, command, flag, type, variable or module, or when reviewing one.
+description: Use when choosing or reviewing a name for a file, folder, command, flag, setting, type, function, variable or module.
 ---
 
 # Naming
