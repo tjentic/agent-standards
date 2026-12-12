@@ -1,6 +1,6 @@
 ---
 name: solution-assessment
-description: Use before writing general-purpose code or a reusable tool, when choosing between existing code, a maintained library and writing it yourself, or when reviewing hand-written code that a library could replace.
+description: Use when writing general-purpose code, such as a helper, parser, typed ID, algorithm or reusable tool, choosing between existing code, a library and your own, or reviewing hand-written code a library could replace.
 ---
 
 # Solution assessment
