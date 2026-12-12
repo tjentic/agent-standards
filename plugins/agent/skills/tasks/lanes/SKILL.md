@@ -1,6 +1,6 @@
 ---
 name: lanes
-description: Use when delegating work to a subagent, another session or a workflow, splitting one goal across agents or pull requests, or asked to assess work, to choose its lane, model and effort.
+description: Use when delegating work to a subagent, another session or a workflow, or splitting one goal across agents or pull requests, before doing it, or when asked to assess work, to choose its lane, model and effort.
 ---
 
 # Capability lanes
