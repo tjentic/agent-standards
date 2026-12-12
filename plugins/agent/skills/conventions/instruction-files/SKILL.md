@@ -13,8 +13,8 @@ Owns how a repository gives Claude Code, Codex and other agents one set of instr
 - Keep in a project's files what every contributor's agent needs. [Machine-agnostic](../machine-agnostic/SKILL.md) says where anything else goes.
 
 ```text
-tj/AGENTS.md     the instructions for the code under tj/
-tj/CLAUDE.md     @AGENTS.md
+server/AGENTS.md  the instructions for the code under server/
+server/CLAUDE.md  @AGENTS.md
 ```
 
 ## Check

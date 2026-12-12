@@ -8,7 +8,7 @@ description: Use when the user points out a mistake you made, to find its causes
 One mistake can have several causes. Find each, with evidence, before fixing.
 
 - **Skill defect:** a loaded rule, read as written, led you there. Quote it.
-- **Harness gap:** the harness or tool running you could have prevented it.
+- **Tool gap:** the tool running you could have prevented it.
 - **Prompt wording:** the request invited the reading you took.
 - **Agent error:** the rules and the prompt were clear, and you didn't follow them.
 - **Something else:** name it.
@@ -18,19 +18,19 @@ An adequate rule needs no change; say so.
 Route each fix by cause:
 
 - **Skill defect:** fix it in its publisher now, through a subagent chosen with `agent:lanes` or a handoff if it is separate work, or defer it as a work item in the publisher's tracker.
-- **Harness gap:** report it to the harness, through its own reporting tool if it has one, otherwise as a work item in its tracker.
-- **Prompt wording:** tell the user in one sentence what the wording invited and a better phrasing, and record it, paraphrased, where the harness keeps the user's prompting notes. Where it keeps none, give the note to the user in your reply and say it wasn't recorded.
+- **Tool gap:** report it where the tool's owner tracks gaps, through its own reporting tool if it has one, otherwise as a work item in its tracker.
+- **Prompt wording:** tell the user in one sentence what the wording invited and a better phrasing, and record it, paraphrased, where the user keeps prompting notes. Where there are none, give the note to the user in your reply and say it wasn't recorded.
 - **Agent error:** say so plainly.
 - **Something else:** name its owner and tell the user.
 
 Report each cause with its evidence, then correct the work.
 
 ```text
-Asked for PRs "reviewed by the standards and by the harness", the agent ran the harness's review
-and, beside it, the standards' review procedure that the harness review already runs.
+Asked for PRs "reviewed by the standards and by the review command", the agent ran the command
+and, beside it, the standards' review procedure that the command already runs.
 Causes:
-- Wording: two reviewers named. Better: "every PR gets the harness review".
+- Wording: two reviewers named. Better: "every PR gets the review command".
 - Skill defect: "a review you ran yourself".
-- Harness gap: the harness could refuse a second review of a reviewed head.
+- Tool gap: the review command could refuse a second review of a reviewed head.
 - Agent error: defended it when asked.
 ```
