@@ -1,6 +1,6 @@
 ---
 name: machine-agnostic
-description: Use when adding a setup step, script, secret, tool or path that a run depends on, or saving a rule, lesson or memory note, so it works from a fresh clone on any machine and client.
+description: Use when fixing, adding or changing setup, configuration, a script, secret, tool or anything else a run depends on, or saving a rule, lesson or memory note, so it works from a fresh clone on any machine and client.
 ---
 
 # Machine-agnostic
